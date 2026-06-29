@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberAcademy — Kelajak Kasblari</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyberDark: '#0B0F19',
+                        cyberCard: '#131B2E',
+                        cyberBorder: '#1E293B',
+                        cyberNeon: '#38BDF8',
+                        cyberPurple: '#A855F7'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #0B0F19; color: #F1F5F9; }
+
+        /* Neon nurlanish effekti (Glow) */
+        .neon-glow:hover {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+
+    <!-- Navigatsiya (Top Navbar) -->
+    <nav class="sticky top-0 z-50 bg-cyberDark/80 backdrop-blur-md border-b border-cyberBorder">
+        <div class="container mx-auto flex items-center justify-between h-16 px-6">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div class="p-2 bg-gradient-to-br from-blue-600 to-cyberPurple rounded-lg text-white shadow-lg shadow-blue-500/30">
+                    <i data-lucide="terminal" class="w-5 h-5"></i>
+                </div>
+                <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyberNeon bg-clip-text text-transparent">CyberAcademy</span>
+            </div>
+            <!-- Header menyusiga "Savollar" qismi qo'shildi -->
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+                <a href="#about" class="hover:text-cyberNeon transition-colors">Biz haqimizda</a>
+                <a href="#courses" class="hover:text-cyberNeon transition-colors">Yo'nalishlar</a>
+                <a href="#stats" class="hover:text-cyberNeon transition-colors">Statistika</a>
+                <a href="#faq" class="hover:text-cyberNeon transition-colors font-semibold border-b border-transparent hover:border-cyberNeon">Savollar</a>
+            </div>
+            <button onclick="openRegModal('Tizimga kirish')" class="border border-cyberBorder hover:border-cyberNeon hover:text-cyberNeon text-slate-200 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300">Kirish</button>
+        </div>
+    </nav>
+
+    <!-- Asosiy Banner (Hero Section) -->
+    <section id="about" class="relative py-24 overflow-hidden border-b border-cyberBorder bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-cyberDark to-cyberDark">
+        <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 text-cyberNeon px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase">
+                    <i data-lucide="zap" class="w-3 h-3 animate-pulse"></i> Yangi Davr Kasblari
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-black leading-tight text-white tracking-tight">
+                    Kelajak <span class="bg-gradient-to-r from-cyberNeon to-cyberPurple bg-clip-text text-transparent">Texnologiyalarini</span> Bugun Egallang
+                </h1>
+                <p class="text-slate-400 text-base sm:text-lg max-w-xl leading-relaxed">
+                    Kiberxavfsizlik, DevOps va Sun'iy intellekt yo'nalishlarida eng zamonaviy bilimlarni mutaxassislardan o'rganing. Shunchaki kod yozmang, global tizimlar yarating.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <button onclick="openRegModal('Asosiy sahifa: Kursga yozilish')" class="bg-gradient-to-r from-blue-600 to-cyberPurple hover:from-blue-500 hover:to-purple-500 text-white px-7 py-3.5 rounded-xl font-semibold flex items-center gap-2 transition-all duration-300 shadow-xl shadow-blue-500/20 hover:scale-[1.02]">
+                        Kursga yozilish <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="openInfoModal('O\'quv rejasi tizimi', 'Bizning o\'quv rejamiz xalqaro standartlar asosida 100% amaliyotga va loyihalar portfoliosini yig\'ishga yo\'naltirilgan. Haftada 3 kun intensiv darslar va har kuni 24/7 mentorlik ko\'magi taqdim etiladi.')" class="border border-cyberBorder bg-slate-900/50 hover:bg-slate-800 text-slate-300 px-7 py-3.5 rounded-xl font-semibold transition-all duration-300">
+                        O'quv rejasi
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Real-Time Terminal oqimi -->
+            <div class="border border-cyberBorder bg-cyberCard rounded-2xl shadow-2xl relative overflow-hidden group h-[280px] flex flex-col">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-cyberNeon/10 blur-3xl rounded-full pointer-events-none"></div>
+                
+                <div class="flex items-center justify-between border-b border-cyberBorder p-4 bg-cyberCard z-10">
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                        <span class="text-xs text-slate-500 font-mono ml-2">live-stream.sh</span>
+                    </div>
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                </div>
+                
+                <div id="terminalBody" class="flex-1 p-4 font-mono text-xs space-y-2 overflow-hidden bg-[#090d16] select-none text-slate-400">
+                    <!-- Kod satrlari JS orqali yoziladi -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kurslar Ro'yxati Section -->
+    <section id="courses" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">O'quv Kurslarimiz</h2>
+                <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
+                    Hozirgi kunda bozorda eng yuqori maosh to'lanadigan va talab yuqori bo'lgan professional yo'nalishlar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Kurs 1 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl flex flex-col justify-between hover:border-cyberNeon transition-all duration-300 shadow-xl group neon-glow relative overflow-hidden">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-blue-500/10 border border-blue-500/20 group-hover:bg-blue-600 rounded-xl flex items-center justify-center text-cyberNeon group-hover:text-white transition-all duration-300 shadow-md">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyberNeon transition-colors">Kiberxavfsizlik (Ethical Hacking)</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Tarmoq xavfsizligi, xakerlik hujumlaridan himoya va tizim zaifliklarini professional aniqlash.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-slate-900 border border-cyberBorder px-2.5 py-1 rounded-md text-slate-400">#Linux</span>
+                            <span class="text-xs bg-slate-900 border border-cyberBorder px-2.5 py-1 rounded-md text-slate-400">#Metasploit</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-cyberBorder space-y-4">
+                        <div class="flex justify-between text-xs text-slate-400">
+                          <span>Davomiyligi: <b class="text-slate-200">16 hafta</b></span>
+                          <span>Daraja: <b class="text-slate-200">O'rta</b></span>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                          <span class="text-3xl font-black text-white tracking-tight">349,000</span>
+                          <span class="text-xs text-slate-400">so'm / oy</span>
+                        </div>
+                        <button onclick="openInfoModal('Kiberxavfsizlik (Ethical Hacking)', 'Ushbu mukammal kursda siz Kali Linux muhitida ishlash, tarmoq protokollari xavfsizligi, veb-saytlardagi xatoliklar (OWASP Top 10) va xakerlik hujumlarini oldini olishni to\'liq laboratoriya sharoitida o\'rganasiz.')" class="w-full bg-slate-900 hover:bg-blue-600 text-slate-200 hover:text-white py-3 rounded-xl text-sm font-semibold border border-cyberBorder hover:border-blue-600 transition-all duration-300">Batafsil ma'lumot</button>
+                    </div>
+                </div>
+
+                <!-- Kurs 2 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl flex flex-col justify-between hover:border-cyberPurple transition-all duration-300 shadow-xl group relative overflow-hidden">
+                    <div class="absolute -top-12 -right-12 w-24 h-24 bg-cyberPurple/10 blur-2xl rounded-full"></div>
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-purple-500/10 border border-purple-500/20 group-hover:bg-cyberPurple rounded-xl flex items-center justify-center text-cyberPurple group-hover:text-white transition-all duration-300 shadow-md">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyberPurple transition-colors">AI va Data Science</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Neural Networks, Deep Learning, Machine Learning va neyrotarmoq modellarini yaratish.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-slate-900 border border-cyberBorder px-2.5 py-1 rounded-md text-slate-400">#Python</span>
+                            <span class="text-xs bg-slate-900 border border-cyberBorder px-2.5 py-1 rounded-md text-slate-400">#TensorFlow</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-cyberBorder space-y-4">
+                        <div class="flex justify-between text-xs text-slate-400">
+                          <span>Davomiyligi: <b class="text-slate-200">14 hafta</b></span>
+                          <span>Daraja: <b class="text-slate-200">Murakkab</b></span>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                          <span class="text-3xl font-black text-white tracking-tight">399,000</span>
+                          <span class="text-xs text-slate-400">so'm / oy</span>
+                        </div>
+                        <button onclick="openInfoModal('AI va Data Science', 'Neyrotarmoqlar dunyosiga xush kelibsiz. Kursda Python tilida ma\'lumotlarni tahlil qilish (Pandas, NumPy), vizualizatsiya va TensorFlow yordamida sun\'iy intellekt modellarini o\'qitishni o\'rganasiz.')" class="w-full bg-slate-900 hover:bg-cyberPurple text-slate-200 hover:text-white py-3 rounded-xl text-sm font-semibold border border-cyberBorder hover:border-cyberPurple transition-all duration-300">Batafsil ma'lumot</button>
+                    </div>
+                </div>
+
+                <!-- Kurs 3 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl flex flex-col justify-between hover:border-emerald-500 transition-all duration-300 shadow-xl group relative overflow-hidden">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 group-hover:bg-emerald-600 rounded-xl flex items-center justify-center text-emerald-400 group-hover:text-white transition-all duration-300 shadow-md">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">DevOps muhandisligi</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Serverlarni avtomatlashtirish, bulutli tizimlar, CI/CD jarayonlari va Docker/Kubernetes.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-slate-900 border border-cyberBorder px-2.5 py-1 rounded-md text-slate-400">#Docker</span>
+                            <span class="text-xs bg-slate-900 border border-cyberBorder px-2.5 py-1 rounded-md text-slate-400">#CI/CD</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-cyberBorder space-y-4">
+                        <div class="flex justify-between text-xs text-slate-400">
+                          <span>Davomiyligi: <b class="text-slate-200">12 hafta</b></span>
+                          <span>Daraja: <b class="text-slate-200">O'rta</b></span>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                          <span class="text-3xl font-black text-white tracking-tight">299,000</span>
+                          <span class="text-xs text-slate-400">so'm / oy</span>
+                        </div>
+                        <button onclick="openInfoModal('DevOps muhandisligi', 'Dasturlarni avtomatlashtirilgan holda serverga yuklash (Deploy), Linux tizimlarini sozlash, Docker konteynerlari va yirik loyihalar arxitekturasini boshqarish mukammal kursi.')" class="w-full bg-slate-900 hover:bg-emerald-600 text-slate-200 hover:text-white py-3 rounded-xl text-sm font-semibold border border-cyberBorder hover:border-emerald-600 transition-all duration-300">Batafsil ma'lumot</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistika Qismi -->
+    <section id="stats" class="py-16 bg-cyberCard border-y border-cyberBorder">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center space-y-1">
+                    <div class="text-4xl font-black text-cyberNeon tracking-tight">3,500+</div>
+                    <div class="text-xs uppercase tracking-wider font-semibold text-slate-400">Bitiruvchilar</div>
+                </div>
+                <div class="text-center space-y-1">
+                    <div class="text-4xl font-black text-cyberPurple tracking-tight">40+</div>
+                    <div class="text-xs uppercase tracking-wider font-semibold text-slate-400">Hamkorlar</div>
+                </div>
+                <div class="text-center space-y-1">
+                    <div class="text-4xl font-black text-emerald-400 tracking-tight">85%</div>
+                    <div class="text-xs uppercase tracking-wider font-semibold text-slate-400">Amaliyot</div>
+                </div>
+                <div class="text-center space-y-1">
+                    <div class="text-4xl font-black text-amber-400 tracking-tight">2.5x</div>
+                    <div class="text-xs uppercase tracking-wider font-semibold text-slate-400">Karyera O'sishi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YANGI QO'SHILGAN: 15 TA SAVOL-JAVOB BO'LIMI (FAQ) -->
+    <section id="faq" class="py-24 border-b border-cyberBorder">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Eng ko'p beriladigan 15 ta savol</h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Akademiyamiz va o'quv tizimimiz haqida eng ko'p so'raladigan savollarga aniq va to'g'ridan-to'g'ri javoblar.
+                </p>
+            </div>
+
+            <!-- Savol va Javoblar Ro'yxati -->
+            <div class="space-y-6">
+                
+                <!-- 1 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">01.</span> O'qishni boshlash uchun dasturlash bo'yicha boshlang'ich bilimlar kerakmi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Yo'q, mutlaqo shart emas. Bizning barcha kurslarimiz eng noldan (boshlang'ich asoslardan) boshlab professional darajagacha o'rgatiladi.
+                    </p>
+                </div>
+
+                <!-- 2 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">02.</span> Kurslarni muvaffaqiyatli bitirgandan so'ng sertifikat beriladimi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Ha, imtihonlarni va yakuniy loyihalarni muvaffaqiyatli topshirgan barcha talabalarga xalqaro darajadagi professional ID-sertifikat taqdim etiladi.
+                    </p>
+                </div>
+
+                <!-- 3 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">03.</span> Kurs davomiyligi qancha va darslar haftada necha kun bo'ladi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Yo'nalishga qarab kurslar 12 haftadan 16 haftagacha davom etadi. Darslar haftada 3 kun intensiv va har kuni mentorlik tizimi asosida ishlaydi.
+                    </p>
+                </div>
+
+                <!-- 4 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">04.</span> To'lovni bo'lib to'lash (oyma-oy) imkoniyati bormi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Ha, kurslarimizga umumiy to'lov qilinmaydi, talabalar har oy belgilangan summani bosqichma-bosqich to'lab borishlari mumkin.
+                    </p>
+                </div>
+
+                <!-- 5 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">05.</span> Kiberxavfsizlik kursida nimalar o'rgatiladi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Kali Linux muhiti, tarmoq xavfsizligi protokollari, OWASP Top 10 veb-zaifliklar va tizimlarni xakerlik hujumlaridan himoya qilish mukammal o'rgatiladi.
+                    </p>
+                </div>
+
+                <!-- 6 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">06.</span> Akademiyada amaliyot o'tash imkoniyati bormi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Bizning darslarimiz 85% amaliyotga asoslangan bo'lib, eng yaxshi bitiruvchilar hamkor kompaniyalarimizda va ichki loyihalarimizda real amaliyot o'tashadi.
+                    </p>
+                </div>
+
+                <!-- 7 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">07.</span> DevOps yo'nalishida qaysi texnologiyalar o'rgatiladi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Docker, Kubernetes, CI/CD avtomatlashtirish jarayonlari, Linux tizim ma'murligi va AWS/Cloud bulutli texnologiyalar o'rgatiladi.
+                    </p>
+                </div>
+
+                <!-- 8 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">08.</span> O'qishni tugatgandan so'ng ishga joylashishga yordam berasizlarmi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Ha, HR-mutaxassisimiz sizga professional rezyume (CV) va portfolio tayyorlashda ko'maklashadi hamda hamkorlarimizdagi bo'sh ish o'rinlariga tavsiya etadi.
+                    </p>
+                </div>
+
+                <!-- 9 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">09.</span> Darslarni o'tkazib yuborsam, ularni qayta ko'rish imkoni bormi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Albatta. Barcha jonli darslar yozib olinadi va talabaning shaxsiy kabinetiga joylashtiriladi, xohlagan paytda takroran ko'rish mumkin.
+                    </p>
+                </div>
+
+                <!-- 10 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">10.</span> AI kursida matematika qanchalik muhim?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Asosiy chiziqli algebra va ehtimollar nazariyasi kerak bo'ladi, lekin biz kurs davomida algoritmlarni tushunish uchun kerakli matematikani ham sodda qilib tushuntiramiz.
+                    </p>
+                </div>
+
+                <!-- 11 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">11.</span> Kurslar uchun shaxsiy noutbuk bo'lishi shartmi va uning parametrlari qanday bo'lishi kerak?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Ha, shaxsiy kompyuter zarur. Kamida Core i5 (yoki muqobil AMD), 8 GB tezkor xotira (RAM) va SSD disk bo'lishi tavsiya etiladi.
+                    </p>
+                </div>
+
+                <!-- 12 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">12.</span> Onlayn va oflayn ta'limning nima farqi bor?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Dasturlarimiz bir xil, faqat onlayn shaklda siz uydan chiqmagan holda jonli darslarda qatnashasiz va platforma orqali mentorlar bilan savol-javob qilasiz.
+                    </p>
+                </div>
+
+                <!-- 13 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">13.</span> Kurs davomida qanday loyihalar yaratiladi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Har bir talaba kurs oxirida real muammoga yechim bo'ladigan yakuniy startap loyihani (masalan: neyrotarmoq moduli yoki avtomatlashgan CI/CD server klasteri) ishlab chiqadi.
+                    </p>
+                </div>
+
+                <!-- 14 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">14.</span> Yosh cheklovlari bormi? Kimlar o'qiy oladi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Kurslarimiz asosan 15 yoshdan katta bo'lgan kompyuter savodxonligiga ega har qanday yoshdagi qiziquvchilar uchun mo'ljallangan.
+                    </p>
+                </div>
+
+                <!-- 15 -->
+                <div class="border border-cyberBorder bg-cyberCard p-6 rounded-2xl">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-start gap-3">
+                        <span class="text-cyberNeon font-mono">15.</span> Guruhda o'quvchilar soni nechta bo'ladi?
+                    </h3>
+                    <p class="mt-3 text-sm text-red-400 font-medium border-t border-slate-800 pt-3 pl-8 leading-relaxed">
+                        Ta'lim sifati yuqori bo'lishi va mentor har bir o'quvchi bilan individual ishlay olishi uchun guruhlar maksimal 20-25 kishidan tashkil topadi.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- POPUP MODAL 1: RO'YXATDAN O'TISH -->
+    <div id="regModal" class="fixed inset-0 z-50 hidden bg-cyberDark/60 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-cyberCard rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-cyberBorder animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeModal('regModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 id="regModalTitle" class="text-xl font-bold text-white mb-2">Kursga ro'yxatdan o'tish</h3>
+            <p class="text-sm text-slate-400 mb-6">Ma'lumotlaringizni qoldiring, menejerlarimiz siz bilan tez orada aloqaga chiqishadi.</p>
+            
+            <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Ismingiz</label>
+                    <input type="text" required placeholder="Sardor Karimov" class="w-full bg-cyberDark border border-cyberBorder rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-cyberNeon transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Telefon raqamingiz</label>
+                    <input type="tel" required placeholder="+998 (90) 123-4567" class="w-full bg-cyberDark border border-cyberBorder rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-cyberNeon transition">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-cyberPurple hover:from-blue-500 hover:to-purple-500 text-white py-3.5 rounded-xl font-semibold transition mt-2 shadow-lg shadow-blue-500/10">Ariza topshirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- POPUP MODAL 2: BATAFSIL MA'LUMOT -->
+    <div id="infoModal" class="fixed inset-0 z-50 hidden bg-cyberDark/60 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-cyberCard rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-cyberBorder animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeModal('infoModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 id="infoModalTitle" class="text-xl font-bold text-white mb-3">Kurs strukturasi</h3>
+            <p id="infoModalText" class="text-sm text-slate-400 leading-relaxed mb-6">Matn bu yerga dinamik yuklanadi.</p>
+            <button onclick="closeModal('infoModal')" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 py-2.5 rounded-xl text-sm font-semibold transition">Tushunarli</button>
+        </div>
+    </div>
+
+    <!-- Footer qismi -->
+    <footer class="border-t border-cyberBorder py-10 bg-cyberDark">
+        <div class="container mx-auto px-6 text-center space-y-4">
+            <div class="flex items-center justify-center gap-2">
+                <i data-lucide="terminal" class="w-4 h-4 text-cyberNeon"></i>
+                <span class="font-bold text-sm text-slate-300">CyberAcademy &copy; 2026</span>
+            </div>
+            <p class="text-xs text-slate-500">Kelajak kiber-tizimlari shu yerda boshlanadi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- LOGICAL SCRIPTS -->
+    <script>
+        lucide.createIcons();
+
+        // Terminal real-time kod oqimi tizimi
+        const streamCodes = [
+            { text: "$ npm run dev", color: "text-cyberNeon font-bold" },
+            { text: "> cyber-academy@3.0.0 starting server...", color: "text-slate-500" },
+            { text: "✔ Tizim: Muvaffaqiyatli yuklandi.", color: "text-emerald-400 font-semibold" },
+            { text: "const express = require('express');", color: "text-purple-300" },
+            { text: "const app = express();", color: "text-purple-300" },
+            { text: "🔗 Connected to Secure Cyber Database.", color: "text-amber-400" },
+            { text: "status: 200 OK | Response: 3 active elements", color: "text-emerald-400" },
+            { text: "import { useState } from 'react';", color: "text-blue-300" },
+            { text: "🛡 Kiberxavfsizlik qatlami ishga tushdi.", color: "text-cyan-400 font-medium" },
+            { text: "🚀 AI va Data Science xizmati portda: 5000", color: "text-cyberPurple font-bold" },
+            { text: "⚡ CI/CD Pipeline: All checks passed smoothly.", color: "text-emerald-400 font-bold" }
+        ];
+
+        const terminalBody = document.getElementById('terminalBody');
+        let codeIndex = 0;
+
+        function addCodeLine() {
+            if (terminalBody.children.length >= 7) {
+                terminalBody.removeChild(terminalBody.firstElementChild);
+            }
+            const lineData = streamCodes[codeIndex];
+            const p = document.createElement('p');
+            p.className = `${lineData.color} transition-all duration-300 opacity-0 transform translate-y-2`;
+            p.textContent = lineData.text;
+            terminalBody.appendChild(p);
+
+            setTimeout(() => {
+                p.classList.remove('opacity-0', 'translate-y-2');
+            }, 50);
+
+            codeIndex = (codeIndex + 1) % streamCodes.length;
+        }
+
+        for(let i=0; i<4; i++) { addCodeLine(); }
+        setInterval(addCodeLine, 1500);
+
+        // Modallar boshqaruvi
+        function openRegModal(titleText) {
+            document.getElementById('regModalTitle').innerText = titleText;
+            document.getElementById('regModal').classList.remove('hidden');
+        }
+
+        function openInfoModal(title, text) {
+            document.getElementById('infoModalTitle').innerText = title;
+            document.getElementById('infoModalText').innerText = text;
+            document.getElementById('infoModal').classList.remove('hidden');
+        }
+
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert("Arizangiz qabul qilindi! Operatorlarimiz tez orada bog'lanishadi.");
+            closeModal('regModal');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
